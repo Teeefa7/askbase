@@ -174,7 +174,7 @@ export class ChatPage implements OnInit {
   onEnter(e: Event) { const k = e as KeyboardEvent; if (!k.shiftKey) { k.preventDefault(); this.send(this.draft); } }
 
   onAnswerClick(e: MouseEvent, m: ChatMessage) {
-    const ref = (e.target as HTMLElement).closest('[data-ref]')?.getAttribute('data-ref');
+    const ref = (e.target as HTMLElement).closest('sup.cite')?.textContent;
     const c = m.citations.find((x) => x.ref === Number(ref));
     if (c) this.openSource(c);
   }
