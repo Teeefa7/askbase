@@ -12,7 +12,7 @@ Built with **ASP.NET Core (.NET 10 LTS)**, **Microsoft.Extensions.AI** (tool cal
 - **Citations you can check:** every fact carries a numbered source; clicking it opens the passage and page. Sources the answer didn't use are left out.
 - **Questions about numbers go to the database, not the model's memory:** the model calls read-only tools (`get_sales_summary`, `get_top_products`) and the app shows the result as a table and chart. The model never writes SQL, so it can't reach other tables or change data.
 - **Streaming:** answers arrive word by word over server-sent events, with the tool calls shown as they happen.
-- **Any OpenAI-compatible model:** GitHub Models (free tier), OpenAI, Azure OpenAI or a local Ollama, chosen in `appsettings.json`. Without any model the app still runs in offline mode and returns the best passages.
+- **Any OpenAI-compatible model:** GitHub Models (free tier), OpenAI, Azure OpenAI or a local Ollama, chosen in `appsettings.json`. Without any model the app still runs in offline mode: sales questions run the same read-only sales tools by simple rules, and document questions return the best passage with its source.
 - **Document management:** drag-and-drop upload of PDF, DOCX, TXT and MD (10 MB limit, type checks), view how each file was split, delete, and re-embed everything after changing the embedding model.
 - **Usage tracking:** questions and token counts per answer, plus conversation history.
 
@@ -54,7 +54,7 @@ Set `Database__Provider=SqlServer` and `ConnectionStrings__SqlServer`. The schem
 dotnet test
 ```
 
-11 tests, no API key needed. A scripted chat client plays the model, so the real tool-calling pipeline, streaming and citation logic run end to end:
+13 tests, no API key needed. A scripted chat client plays the model, so the real tool-calling pipeline, streaming and citation logic run end to end:
 
 - PDF text keeps page numbers and drops running footers; DOCX text is extracted
 - chunks respect the size limit and overlap their neighbours
@@ -63,6 +63,7 @@ dotnet test
 - sales questions use the data tool, and the table's total matches the database
 - conversations are saved with their sources and can continue; empty questions are rejected
 - offline mode returns the best passages with sources
+- offline mode answers sales questions with the sales tools (by region, top N products)
 
 ## How it works
 

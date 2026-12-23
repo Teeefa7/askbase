@@ -78,10 +78,32 @@ public class OfflineModeTests(OfflineApp app) : IClassFixture<OfflineApp>
         var events = await Sse.PostAsync(app.CreateClient(), "Who approves a refund over $500?");
         var text = string.Concat(events.Where(e => e.Type == "delta").Select(e => e.Data.GetProperty("text").GetString()));
 
-        Assert.StartsWith("No AI model is configured", text);
+        Assert.StartsWith("Offline mode", text);
         Assert.NotEmpty(events.Single(e => e.Type == "citations").Data.EnumerateArray());
         var status = await app.CreateClient().GetFromJsonAsync<JsonElement>("/api/status");
         Assert.Equal("offline", status.GetProperty("mode").GetString());
         Assert.Equal(LocalEmbeddingGenerator.ModelId, status.GetProperty("embeddingModel").GetString());
+    }
+
+    [Fact]
+    public async Task Sales_questions_run_the_sales_tools_offline()
+    {
+        var events = await Sse.PostAsync(app.CreateClient(), "What were our sales by region over the last 6 months?");
+        var text = string.Concat(events.Where(e => e.Type == "delta").Select(e => e.Data.GetProperty("text").GetString()));
+
+        Assert.Contains("get_sales_summary", text);
+        Assert.Equal("get_sales_summary", events.First(e => e.Type == "tool").Data.GetProperty("name").GetString());
+        var table = events.Single(e => e.Type == "table").Data;
+        Assert.Equal("Region", table.GetProperty("columns")[0].GetString());
+        Assert.True(table.GetProperty("rows").GetArrayLength() > 1);
+    }
+
+    [Fact]
+    public async Task Top_products_question_returns_the_requested_count()
+    {
+        var events = await Sse.PostAsync(app.CreateClient(), "Which 3 products earned the most this year?");
+        var table = events.Single(e => e.Type == "table").Data;
+        Assert.Equal("Product", table.GetProperty("columns")[0].GetString());
+        Assert.Equal(3, table.GetProperty("rows").GetArrayLength());
     }
 }
