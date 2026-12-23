@@ -88,7 +88,13 @@ Vector search is brute force over the stored vectors, which is fast for thousand
 
 ## Screenshots
 
-SCREENSHOT_TABLE
+Screenshots were taken in offline mode (no AI key set), so answers are the rules-based ones described above. With a model configured, the same screens show a generated answer that cites the passages as [1], [2].
+
+| | |
+| --- | --- |
+| ![01-answer-with-sources.png](docs/screenshots/01-answer-with-sources.png) Answer from the returns policy, with numbered sources | ![02-source-viewer.png](docs/screenshots/02-source-viewer.png) Clicking a source opens the exact passage and page |
+| ![03-sales-by-region.png](docs/screenshots/03-sales-by-region.png) Sales question answered from SQL through a read-only tool, with chart and table | ![04-documents.png](docs/screenshots/04-documents.png) Documents: upload PDF, Word, text or Markdown; see each passage |
+| ![05-data-and-usage.png](docs/screenshots/05-data-and-usage.png) Data and usage: revenue, orders, questions and token use | ![06-swagger.png](docs/screenshots/06-swagger.png) REST API documented in Swagger |
 
 All documents and data are fictional. No real customer data is used.
 
