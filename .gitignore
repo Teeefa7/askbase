@@ -1,0 +1,12 @@
+bin/
+obj/
+*.db
+*.db-shm
+*.db-wal
+.vs/
+*.user
+TestResults/
+src/AskBase.Api/wwwroot/
+web/node_modules/
+web/dist/
+web/.angular/

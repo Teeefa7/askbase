@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/AskBase.Api/AskBase.Api.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/AskBase.Tests/AskBase.Tests.csproj" />
+  </Folder>
+</Solution>
