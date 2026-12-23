@@ -68,10 +68,10 @@ const TOOL_LABELS: Record<string, string> = {
                       <div class="mb-2 text-sm font-semibold text-slate-700">{{ t.title }}</div>
                       @if (t.chart && t.rows.length > 1) { <app-data-chart [table]="t" /> }
                       <table class="mt-2 w-full text-sm">
-                        <thead><tr>@for (c of t.columns; track c) { <th class="th !px-2 !py-1.5">{{ c }}</th> }</tr></thead>
+                        <thead><tr>@for (c of t.columns; track c) { <th class="th !px-2 !py-1.5" [class.!text-right]="isNum(t.rows[0]?.[$index])">{{ c }}</th> }</tr></thead>
                         <tbody>
                           @for (r of t.rows.slice(0, 8); track $index) {
-                            <tr class="border-t border-slate-100">@for (v of r; track $index) { <td class="td !px-2 !py-1.5">{{ isNum(v) ? (+v | number: '1.0-2') : v }}</td> }</tr>
+                            <tr class="border-t border-slate-100">@for (v of r; track $index; let ci = $index) { <td class="td !px-2 !py-1.5" [class.text-right]="isNum(v)">{{ cell(t.columns[ci], v) }}</td> }</tr>
                           }
                         </tbody>
                       </table>
@@ -167,9 +167,21 @@ export class ChatPage implements OnInit {
     });
   }
 
-  newChat() { this.router.navigate(['/']); }
+  newChat() {
+    // The URL of a new conversation is set with history.replaceState (no reload of the page), so the router may
+    // already think it is on '/'. Clear the view directly as well as navigating.
+    this.conversationId.set(null); this.messages.set([]); this.source.set(null); this.error.set(null); this.draft = '';
+    this.router.navigate(['/']).then(() => { if (location.pathname !== '/') history.replaceState(null, '', '/'); });
+  }
   label(name: string) { return TOOL_LABELS[name] ?? name; }
   isNum(v: unknown) { return typeof v === 'number'; }
+  private usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+  private int = new Intl.NumberFormat('en-US');
+  /** Money columns as whole dollars, other numbers with thousands separators. */
+  cell(column: string, v: unknown) {
+    if (typeof v !== 'number') return v;
+    return /revenue|amount|usd/i.test(column) ? this.usd.format(v) : this.int.format(v);
+  }
   html(m: ChatMessage) { return renderAnswer(m.content, new Set(m.citations.map((c) => c.ref))); }
   onEnter(e: Event) { const k = e as KeyboardEvent; if (!k.shiftKey) { k.preventDefault(); this.send(this.draft); } }
 
