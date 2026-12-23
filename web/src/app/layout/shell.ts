@@ -14,7 +14,7 @@ import { Api, Status } from '../core/api';
         </span> AskBase
       </div>
       <nav class="flex flex-col gap-1 px-3 text-sm">
-        <a routerLink="/" routerLinkActive="bg-slate-800 text-white" [routerLinkActiveOptions]="{ exact: false }" [class.bg-slate-800]="isChat()" [class.text-white]="isChat()" class="nav">
+        <a routerLink="/" [class.bg-slate-800]="isChat()" [class.text-white]="isChat()" class="nav">
           <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v11H8l-4 4z"/></svg> Ask</a>
         <a routerLink="/documents" routerLinkActive="bg-slate-800 text-white" class="nav">
           <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg> Documents</a>

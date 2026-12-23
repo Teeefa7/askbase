@@ -25,7 +25,7 @@ Chart.register(...registerables);
     <div class="card mt-6 p-5">
       <div class="mb-3 font-semibold text-slate-700">Assistant setup</div>
       <dl class="grid grid-cols-4 gap-4 text-sm">
-        <div><dt class="text-slate-400">Mode</dt><dd class="font-medium">{{ status()?.mode === 'ai' ? 'AI answers' : 'Offline (passages only)' }}</dd></div>
+        <div><dt class="text-slate-400">Mode</dt><dd class="font-medium">{{ status()?.mode === 'ai' ? 'AI answers' : 'Offline (rules, no AI)' }}</dd></div>
         <div><dt class="text-slate-400">Provider</dt><dd class="font-medium">{{ status()?.provider }}</dd></div>
         <div><dt class="text-slate-400">Chat model</dt><dd class="font-medium">{{ status()?.chatModel ?? 'none' }}</dd></div>
         <div><dt class="text-slate-400">Embeddings</dt><dd class="font-medium">{{ status()?.embeddingModel }}</dd></div>
